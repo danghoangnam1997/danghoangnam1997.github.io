@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Artist Portfolio | Concept Art & 3D Environments</title>
+  <meta name="description" content="Professional game artist portfolio showcasing concept art, 3D environments, character design, and visual development for games." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+</head>
+<body>
+  <!-- ===== Cursor Glow ===== -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- ===== Navigation ===== -->
+  <nav id="main-nav" class="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo" id="nav-logo">
+        <span class="nav__logo-icon">◆</span>
+        <span class="nav__logo-text">ARTISAN</span>
+      </a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#portfolio" class="nav__link" data-nav="portfolio">Portfolio</a></li>
+        <li><a href="#about" class="nav__link" data-nav="about">About</a></li>
+        <li><a href="#process" class="nav__link" data-nav="process">Process</a></li>
+        <li><a href="#contact" class="nav__link" data-nav="contact">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Mobile Menu ===== -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-menu__links">
+      <li><a href="#portfolio" class="mobile-menu__link" data-nav="portfolio">Portfolio</a></li>
+      <li><a href="#about" class="mobile-menu__link" data-nav="about">About</a></li>
+      <li><a href="#process" class="mobile-menu__link" data-nav="process">Process</a></li>
+      <li><a href="#contact" class="mobile-menu__link" data-nav="contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== Hero Section ===== -->
+  <section id="hero" class="hero">
+    <div class="hero__bg">
+      <div class="hero__particles" id="hero-particles"></div>
+      <div class="hero__gradient"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__badge reveal-up">
+        <span class="hero__badge-dot"></span>
+        Available for Freelance
+      </div>
+      <h1 class="hero__title reveal-up" style="--delay: 0.1s">
+        Crafting <span class="hero__title-accent">Worlds</span><br />
+        One Pixel at a Time
+      </h1>
+      <p class="hero__subtitle reveal-up" style="--delay: 0.2s">
+        Game Artist specializing in Concept Art, Environment Design &amp; Visual Development for AAA and indie titles.
+      </p>
+      <div class="hero__cta reveal-up" style="--delay: 0.3s">
+        <a href="#portfolio" class="btn btn--primary" id="cta-portfolio">
+          <span>View My Work</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn--glass" id="cta-contact">
+          <span>Get in Touch</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll-indicator" id="scroll-indicator">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== Portfolio Section ===== -->
+  <section id="portfolio" class="section portfolio">
+    <div class="section__header reveal-up">
+      <span class="section__label">Selected Works</span>
+      <h2 class="section__title">Portfolio</h2>
+      <p class="section__desc">A curated selection of projects spanning concept art, environment design, and character work.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="portfolio__filters reveal-up" id="portfolio-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="environment">Environments</button>
+      <button class="filter-btn" data-filter="character">Characters</button>
+      <button class="filter-btn" data-filter="concept">Concept Art</button>
+      <button class="filter-btn" data-filter="ui">Game UI</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="portfolio__grid" id="portfolio-grid">
+      <!-- Items will be injected by JS -->
+    </div>
+  </section>
+
+  <!-- ===== About Section ===== -->
+  <section id="about" class="section about">
+    <div class="about__container">
+      <div class="about__image-col reveal-left">
+        <div class="about__image-wrapper">
+          <div class="about__image-frame">
+            <div class="about__image-placeholder" id="about-image">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+                <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/>
+              </svg>
+            </div>
+          </div>
+          <div class="about__image-accent"></div>
+        </div>
+      </div>
+      <div class="about__text-col reveal-right">
+        <span class="section__label">Who I Am</span>
+        <h2 class="section__title">About Me</h2>
+        <p class="about__bio">
+          I'm a game artist with <strong>7+ years</strong> of experience creating immersive visual experiences for games. 
+          From sprawling fantasy landscapes to gritty sci-fi corridors, I bring worlds to life through a blend of 
+          traditional art fundamentals and cutting-edge digital techniques.
+        </p>
+        <p class="about__bio">
+          I've worked with studios ranging from indie teams to AAA productions, and I'm passionate about 
+          pushing visual boundaries while serving the game's narrative and gameplay.
+        </p>
+        <div class="about__stats">
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="7">0</span>
+            <span class="stat-card__label">Years Experience</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="30">0</span>
+            <span class="stat-card__label">Projects Shipped</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="12">0</span>
+            <span class="stat-card__label">Studios Collaborated</span>
+          </div>
+        </div>
+
+        <div class="about__tools">
+          <h3 class="about__tools-title">Tools & Skills</h3>
+          <div class="about__tools-grid">
+            <span class="tool-tag">Photoshop</span>
+            <span class="tool-tag">Blender</span>
+            <span class="tool-tag">ZBrush</span>
+            <span class="tool-tag">Substance Painter</span>
+            <span class="tool-tag">Unreal Engine</span>
+            <span class="tool-tag">Unity</span>
+            <span class="tool-tag">Maya</span>
+            <span class="tool-tag">Procreate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Process Section ===== -->
+  <section id="process" class="section process">
+    <div class="section__header reveal-up">
+      <span class="section__label">How I Work</span>
+      <h2 class="section__title">My Process</h2>
+      <p class="section__desc">Every project follows a refined workflow that ensures quality and collaboration at every stage.</p>
+    </div>
+    <div class="process__timeline">
+      <div class="process__step reveal-up" style="--delay: 0s">
+        <div class="process__step-number">01</div>
+        <div class="process__step-content">
+          <h3>Discovery & Research</h3>
+          <p>Deep dive into references, mood boards, and art direction documents. Understanding the game's world, lore, and visual language.</p>
+        </div>
+      </div>
+      <div class="process__step reveal-up" style="--delay: 0.1s">
+        <div class="process__step-number">02</div>
+        <div class="process__step-content">
+          <h3>Sketching & Thumbnails</h3>
+          <p>Rapid exploration of compositions and ideas. Quick grayscale thumbnails to establish mood, scale, and visual hierarchy.</p>
+        </div>
+      </div>
+      <div class="process__step reveal-up" style="--delay: 0.2s">
+        <div class="process__step-number">03</div>
+        <div class="process__step-content">
+          <h3>Refinement & Color</h3>
+          <p>Developing chosen concepts with detail, color palettes, lighting studies, and material definition.</p>
+        </div>
+      </div>
+      <div class="process__step reveal-up" style="--delay: 0.3s">
+        <div class="process__step-number">04</div>
+        <div class="process__step-content">
+          <h3>Final Polish & Delivery</h3>
+          <p>High-resolution rendering, asset hand-off, and documentation for the development team. Iteration based on feedback.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section id="contact" class="section contact">
+    <div class="contact__container">
+      <div class="contact__info reveal-left">
+        <span class="section__label">Let's Connect</span>
+        <h2 class="section__title">Get in Touch</h2>
+        <p class="contact__desc">
+          Interested in working together? Whether you have a project in mind or just want to chat about game art, I'd love to hear from you.
+        </p>
+        <div class="contact__links">
+          <a href="mailto:hello@artisan.dev" class="contact__link" id="contact-email">
+            <div class="contact__link-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <span class="contact__link-label">Email</span>
+              <span class="contact__link-value">hello@artisan.dev</span>
+            </div>
+          </a>
+          <a href="#" class="contact__link" id="contact-artstation">
+            <div class="contact__link-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24-3.024c0-.559-.195-1.107-.553-1.545L14.028.728a2.4 2.4 0 0 0-2.093-1.227H8.093L20.906 20.26l2.541-4.407c.35-.607.553-1.296.553-2.154zm-12.093-10.9L4.593 17.723h14.602L11.907 3.799z"/></svg>
+            </div>
+            <div>
+              <span class="contact__link-label">ArtStation</span>
+              <span class="contact__link-value">artstation.com/artisan</span>
+            </div>
+          </a>
+          <a href="#" class="contact__link" id="contact-linkedin">
+            <div class="contact__link-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <span class="contact__link-label">LinkedIn</span>
+              <span class="contact__link-value">linkedin.com/in/artisan</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact__form-wrapper reveal-right">
+        <form class="contact__form" id="contact-form">
+          <div class="form-group">
+            <label for="form-name">Name</label>
+            <input type="text" id="form-name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="form-email">Email</label>
+            <input type="email" id="form-email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="form-subject">Subject</label>
+            <input type="text" id="form-subject" name="subject" placeholder="Project inquiry" />
+          </div>
+          <div class="form-group">
+            <label for="form-message">Message</label>
+            <textarea id="form-message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="form-submit">
+            <span>Send Message</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__left">
+        <a href="#hero" class="nav__logo">
+          <span class="nav__logo-icon">◆</span>
+          <span class="nav__logo-text">ARTISAN</span>
+        </a>
+        <p class="footer__copy">&copy; 2026 Artisan. All rights reserved.</p>
+      </div>
+      <div class="footer__right">
+        <a href="#" class="footer__social" aria-label="Twitter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16zM4 20l6.768 -6.768m2.46 -2.46L20 4"/></svg>
+        </a>
+        <a href="#" class="footer__social" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="footer__social" aria-label="ArtStation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24-3.024c0-.559-.195-1.107-.553-1.545L14.028.728a2.4 2.4 0 0 0-2.093-1.227H8.093L20.906 20.26l2.541-4.407c.35-.607.553-1.296.553-2.154zm-12.093-10.9L4.593 17.723h14.602L11.907 3.799z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Lightbox Modal ===== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightbox-close" aria-label="Close lightbox">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="lightbox__content" id="lightbox-content">
+      <div class="lightbox__image-wrapper">
+        <div class="lightbox__image" id="lightbox-image"></div>
+      </div>
+      <div class="lightbox__info" id="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+        <div class="lightbox__tags" id="lightbox-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
