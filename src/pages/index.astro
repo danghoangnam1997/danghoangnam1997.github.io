@@ -19,6 +19,11 @@ const projects = [
     visual: 'project__visual--citadel',
     mark: 'CITADEL',
     label: 'Environment / visual study',
+    gallery: [
+      { number: '01', label: 'Atmosphere / wide', mark: 'CITADEL', caption: 'Wide atmosphere', variant: '' },
+      { number: '02', label: 'Silhouette / detail', mark: 'CITADEL 02', caption: 'Silhouette study', variant: 'project__visual--detail' },
+      { number: '03', label: 'Material / close-up', mark: 'CITADEL 03', caption: 'Material study', variant: 'project__visual--crop' },
+    ],
   },
   {
     number: '02',
@@ -29,6 +34,11 @@ const projects = [
     visual: 'project__visual--ronin',
     mark: 'RONIN',
     label: 'Character / identity study',
+    gallery: [
+      { number: '01', label: 'Character / full figure', mark: 'RONIN', caption: 'Full figure', variant: '' },
+      { number: '02', label: 'Shape language / detail', mark: 'RONIN 02', caption: 'Shape language', variant: 'project__visual--detail' },
+      { number: '03', label: 'Identity / close-up', mark: 'RONIN 03', caption: 'Identity study', variant: 'project__visual--crop' },
+    ],
   },
   {
     number: '03',
@@ -39,6 +49,11 @@ const projects = [
     visual: 'project__visual--abyss',
     mark: 'ABYSS',
     label: 'Concept / atmosphere study',
+    gallery: [
+      { number: '01', label: 'World / wide frame', mark: 'ABYSS', caption: 'Wide world frame', variant: '' },
+      { number: '02', label: 'Light / detail', mark: 'ABYSS 02', caption: 'Light falloff', variant: 'project__visual--detail' },
+      { number: '03', label: 'Depth / close-up', mark: 'ABYSS 03', caption: 'Depth study', variant: 'project__visual--crop' },
+    ],
   },
   {
     number: '04',
@@ -49,6 +64,11 @@ const projects = [
     visual: 'project__visual--ui',
     mark: 'UI',
     label: 'Interface / interaction study',
+    gallery: [
+      { number: '01', label: 'System / overview', mark: 'UI', caption: 'System overview', variant: '' },
+      { number: '02', label: 'Grid / detail', mark: 'UI 02', caption: 'Grid detail', variant: 'project__visual--detail' },
+      { number: '03', label: 'Signal / close-up', mark: 'UI 03', caption: 'Signal study', variant: 'project__visual--crop' },
+    ],
   },
   {
     number: '05',
@@ -59,6 +79,11 @@ const projects = [
     visual: 'project__visual--ruins',
     mark: 'RUINS',
     label: 'Environment / material study',
+    gallery: [
+      { number: '01', label: 'Structure / wide', mark: 'RUINS', caption: 'Wide structure', variant: '' },
+      { number: '02', label: 'Modular kit / detail', mark: 'RUINS 02', caption: 'Modular kit', variant: 'project__visual--detail' },
+      { number: '03', label: 'Nature / close-up', mark: 'RUINS 03', caption: 'Nature study', variant: 'project__visual--crop' },
+    ],
   },
   {
     number: '06',
@@ -69,6 +94,11 @@ const projects = [
     visual: 'project__visual--hollow',
     mark: 'HOLLOW',
     label: 'Character / material study',
+    gallery: [
+      { number: '01', label: 'Character / full figure', mark: 'HOLLOW', caption: 'Full figure', variant: '' },
+      { number: '02', label: 'Armor / detail', mark: 'HOLLOW 02', caption: 'Armor detail', variant: 'project__visual--detail' },
+      { number: '03', label: 'Wear / close-up', mark: 'HOLLOW 03', caption: 'Wear study', variant: 'project__visual--crop' },
+    ],
   },
 ];
 ---
@@ -167,10 +197,31 @@ const projects = [
               <p class="project__about">{project.description}</p>
             </div>
 
-            <div class:list={['project__visual', project.visual]} role="img" aria-label={project.title + ' visual placeholder'}>
-              <span class="project__visual-label">{project.label}</span>
-              <strong class="project__visual-mark">{project.mark}</strong>
-              <span class="project__visual-count">{project.number} / {projects.length}</span>
+            <div class="project__gallery" data-gallery>
+              <div class="project__gallery-track" role="region" aria-label={project.title + ' image gallery'}>
+                {project.gallery.map((slide) => (
+                  <figure class="project__slide">
+                    <div
+                      class:list={['project__visual', project.visual, slide.variant]}
+                      role="img"
+                      aria-label={project.title + ' ' + slide.label}
+                    >
+                      <span class="project__visual-label">{slide.label}</span>
+                      <strong class="project__visual-mark">{slide.mark}</strong>
+                      <span class="project__visual-count">{slide.number} / {project.gallery.length}</span>
+                    </div>
+                    <figcaption class="project__slide-caption">
+                      <span>{slide.caption}</span>
+                      <span>{slide.number} / {project.gallery.length}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div class="project__gallery-controls">
+                <button type="button" data-gallery-prev aria-label={'Previous ' + project.title + ' image'}>←</button>
+                <span>Drag / scroll to explore</span>
+                <button type="button" data-gallery-next aria-label={'Next ' + project.title + ' image'}>→</button>
+              </div>
             </div>
 
             <div class="project__footer">
@@ -234,6 +285,37 @@ const projects = [
           link.addEventListener('click', () => setMenuState(false));
         });
       }
+
+      document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+        const track = gallery.querySelector('.project__gallery-track');
+        const slides = Array.from(gallery.querySelectorAll('.project__slide'));
+        const previous = gallery.querySelector('[data-gallery-prev]');
+        const next = gallery.querySelector('[data-gallery-next]');
+
+        if (!(track instanceof HTMLElement) || slides.length < 2) return;
+
+        let activeIndex = 0;
+        const smoothBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const goTo = (nextIndex) => {
+          activeIndex = (nextIndex + slides.length) % slides.length;
+          track.scrollTo({ left: slides[activeIndex].offsetLeft, behavior: smoothBehavior });
+        };
+
+        if (previous) previous.addEventListener('click', () => goTo(activeIndex - 1));
+        if (next) next.addEventListener('click', () => goTo(activeIndex + 1));
+
+        track.addEventListener(
+          'scroll',
+          () => {
+            activeIndex = slides.reduce((closest, slide, index) => {
+              const currentDistance = Math.abs(slide.offsetLeft - track.scrollLeft);
+              const closestDistance = Math.abs(slides[closest].offsetLeft - track.scrollLeft);
+              return currentDistance < closestDistance ? index : closest;
+            }, 0);
+          },
+          { passive: true },
+        );
+      });
 
       const revealItems = document.querySelectorAll('[data-reveal]');
 

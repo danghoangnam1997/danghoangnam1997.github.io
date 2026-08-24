@@ -546,6 +546,98 @@
   transform: translate(-50%, -50%);
 }
 
+.project__gallery {
+  position: relative;
+}
+
+.project__gallery-track {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.project__gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project__slide {
+  position: relative;
+  flex: 0 0 min(76vw, 58rem);
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.project__slide-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.project__gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.project__gallery-controls span {
+  color: var(--color-muted);
+}
+
+.project__gallery-controls button {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--color-black);
+  background: transparent;
+  color: var(--color-black);
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.project__gallery-controls button:hover {
+  background: var(--color-black);
+  color: var(--color-canvas);
+}
+
+.project__visual--detail {
+  background-image: linear-gradient(135deg, transparent 0 52%, rgba(247, 247, 245, 0.12) 52% 53%, transparent 53%);
+}
+
+.project__visual--detail .project__visual-mark {
+  font-size: clamp(3rem, 11vw, 11rem);
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+
+.project__visual--crop {
+  background-image: radial-gradient(circle at 72% 34%, rgba(247, 247, 245, 0.16), transparent 26%), linear-gradient(120deg, transparent 0 62%, rgba(8, 8, 8, 0.14) 62% 63%, transparent 63%);
+}
+
+.project__visual--crop .project__visual-mark {
+  font-size: clamp(5rem, 18vw, 17rem);
+  text-align: left;
+  transform: translate(-43%, -50%);
+}
+
 .project__visual-label {
   position: absolute;
   z-index: 3;
@@ -876,8 +968,20 @@ html.js [data-reveal].is-visible {
     min-height: 65svh;
   }
 
+  .project__slide {
+    flex-basis: 100%;
+  }
+
+  .project__slide .project__visual {
+    min-height: 65svh;
+  }
+
   .project__visual-mark {
     font-size: clamp(4rem, 18vw, 8rem);
+  }
+
+  .project__gallery-controls {
+    justify-content: space-between;
   }
 
   .project__footer {
