@@ -560,6 +560,14 @@
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   touch-action: pan-x;
+  cursor: grab;
+}
+
+.project__gallery-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
 }
 
 .project__gallery-track::-webkit-scrollbar {
