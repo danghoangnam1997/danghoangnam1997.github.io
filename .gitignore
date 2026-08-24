@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.astro
 *.local
 
 # Editor directories and files
@@ -24,4 +25,7 @@ dist-ssr
 *.sw?
 
 # Secrets
-gitub-token.txt
+github-token.txt
+.env
+.env.*
+!.env.example

@@ -1,0 +1,380 @@
+---
+import '../styles/global.css';
+
+const projects = [
+  {
+    number: '01',
+    title: 'Lost Citadel',
+    type: 'Environment / visual development',
+    description: 'A volcanic fortress designed around scale, weather, and the stories a player can read from a silhouette.',
+    art: 'project-art--citadel',
+    layout: 'md:col-span-7',
+    tags: ['Worldbuilding', 'Lighting'],
+  },
+  {
+    number: '02',
+    title: 'Neon Ronin',
+    type: 'Character / identity system',
+    description: 'A character study balancing readable shape language with the quiet tension of a near-future city.',
+    art: 'project-art--ronin',
+    layout: 'md:col-span-5 md:mt-20',
+    tags: ['Character design', 'Shape language'],
+  },
+  {
+    number: '03',
+    title: 'Abyssal Depths',
+    type: 'Concept / atmosphere',
+    description: 'An underwater visual language built from light falloff, bioluminescent rhythm, and negative space.',
+    art: 'project-art--abyss',
+    layout: 'md:col-span-5',
+    tags: ['Mood painting', 'Worldbuilding'],
+  },
+  {
+    number: '04',
+    title: 'Starforge UI',
+    type: 'UI / interaction language',
+    description: 'A restrained interface system for a strategy game where every signal needs to feel intentional.',
+    art: 'project-art--ui',
+    layout: 'md:col-span-7 md:mt-20',
+    tags: ['Game UI', 'Systems thinking'],
+  },
+  {
+    number: '05',
+    title: 'Verdant Ruins',
+    type: 'Environment / modular kit',
+    description: 'A study in the contrast between designed structure and the patient, beautiful force of nature.',
+    art: 'project-art--ruins',
+    layout: 'md:col-span-7',
+    tags: ['Environment art', 'Material study'],
+  },
+  {
+    number: '06',
+    title: 'The Hollow Knight',
+    type: 'Character / material study',
+    description: 'Armor, wear, and posture used together to make a single figure feel like it has lived before the game begins.',
+    art: 'project-art--hollow',
+    layout: 'md:col-span-5 md:mt-20',
+    tags: ['Character sheet', 'Material design'],
+  },
+];
+
+const approach = [
+  {
+    number: '01',
+    title: 'Find the signal',
+    description: 'Start with the emotional target. What should the player notice first, and what should stay with them after the screen fades?',
+  },
+  {
+    number: '02',
+    title: 'Build the language',
+    description: 'Turn that feeling into a practical visual system: shape, palette, material, light, and rules that can survive production.',
+  },
+  {
+    number: '03',
+    title: 'Make it playable',
+    description: 'Keep the idea useful. A strong image is only the beginning; the final language has to guide teams, players, and decisions.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#132724" />
+    <meta
+      name="description"
+      content="Dang Hoang Nam — game artist and visual developer building worlds, characters, and visual systems."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <title>Dang Hoang Nam — Game Artist & Visual Developer</title>
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a
+      class="sr-only fixed left-4 top-4 z-[100] rounded-full bg-lime px-4 py-2 font-mono text-xs text-ink focus:not-sr-only"
+      href="#main"
+    >
+      Skip to content
+    </a>
+
+    <header class="absolute inset-x-0 top-0 z-50 text-paper">
+      <div class="shell flex items-center justify-between border-b border-white/15 py-5">
+        <a class="flex items-center gap-3" href="#top" aria-label="Dang Hoang Nam home">
+          <span class="grid size-9 place-items-center rounded-xl bg-lime font-display text-sm font-bold text-ink">DN</span>
+          <span class="hidden font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper/75 sm:inline">
+            Dang Hoang Nam
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
+          <a class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-paper/70 transition hover:text-lime" href="#work">Work</a>
+          <a class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-paper/70 transition hover:text-lime" href="#approach">Approach</a>
+          <a class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-paper/70 transition hover:text-lime" href="#about">About</a>
+          <a class="rounded-full border border-lime/60 px-4 py-2 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-lime transition hover:bg-lime hover:text-ink" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        </nav>
+
+        <button
+          class="grid size-10 place-items-center rounded-full border border-white/20 text-paper md:hidden"
+          type="button"
+          id="menu-toggle"
+          aria-label="Open navigation"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Menu</span>
+          <span class="flex w-4 flex-col gap-1" aria-hidden="true">
+            <span class="h-px w-full bg-current"></span>
+            <span class="h-px w-3/4 self-end bg-current"></span>
+          </span>
+        </button>
+      </div>
+
+      <nav
+        id="mobile-menu"
+        class="shell mt-3 hidden border border-white/15 bg-ink-soft/95 p-3 shadow-xl backdrop-blur md:hidden"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <a class="block px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-paper/80 hover:bg-white/10 hover:text-lime" href="#work">Work</a>
+        <a class="block px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-paper/80 hover:bg-white/10 hover:text-lime" href="#approach">Approach</a>
+        <a class="block px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-paper/80 hover:bg-white/10 hover:text-lime" href="#about">About</a>
+        <a class="block px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-lime hover:bg-white/10" href="#contact">Let's talk ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="top" class="relative isolate overflow-hidden bg-ink text-paper">
+        <div class="grid-lines absolute inset-0 -z-10" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--one -z-10" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--two -z-10" aria-hidden="true"></div>
+
+        <div class="shell grid min-h-[48rem] items-center gap-16 pb-16 pt-36 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20 lg:pb-24">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--light">Game artist · visual developer</p>
+            <h1 class="display mt-7 max-w-3xl text-[clamp(3.6rem,9vw,7.6rem)] font-semibold leading-[0.88]">
+              Worlds with a <span class="text-lime">point</span> of view.
+            </h1>
+            <p class="mt-8 max-w-xl text-base leading-8 text-paper/70 sm:text-lg">
+              I shape environments, characters, and visual systems that make a game feel like somewhere you can return to.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-3">
+              <a class="group inline-flex items-center gap-4 rounded-full bg-lime px-5 py-3.5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition hover:bg-paper" href="#work">
+                See selected work
+                <span class="text-base transition-transform group-hover:translate-x-1" aria-hidden="true">↘</span>
+              </a>
+              <a class="inline-flex items-center gap-3 rounded-full border border-paper/25 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.1em] text-paper/80 transition hover:border-lime hover:text-lime" href="#approach">
+                How I work
+              </a>
+            </div>
+            <div class="mt-16 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-paper/45">
+              <span>Based in Vietnam</span>
+              <span>Working worldwide</span>
+              <span>Open to select projects</span>
+            </div>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[35rem]" data-reveal>
+            <div class="absolute -bottom-7 -left-7 z-10 hidden w-44 border border-coral/60 bg-ink px-4 py-4 text-coral sm:block">
+              <p class="font-mono text-[0.58rem] uppercase tracking-[0.12em]">Current note</p>
+              <p class="mt-3 font-display text-lg leading-tight text-paper">Make the atmosphere playable.</p>
+            </div>
+            <div class="hero-visual p-5 sm:p-6">
+              <div class="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.11em] text-paper/55">
+                <span>Field study / 001</span>
+                <span>Visual development</span>
+              </div>
+              <div class="hero-visual__field">
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(213,239,106,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(213,239,106,0.08)_1px,transparent_1px)] bg-[length:2.25rem_2.25rem]" aria-hidden="true"></div>
+                <div class="hero-visual__mountain" aria-hidden="true"></div>
+                <div class="hero-visual__ridge" aria-hidden="true"></div>
+                <div class="absolute left-[12%] top-[12%] font-mono text-[0.58rem] uppercase tracking-[0.12em] text-paper/70">Light / 07:42</div>
+                <div class="absolute right-[12%] top-[28%] size-2 rounded-full bg-lime shadow-[0_0_1.5rem_0.35rem_rgba(213,239,106,0.55)]" aria-hidden="true"></div>
+                <div class="absolute bottom-[27%] left-[17%] size-1.5 rounded-full bg-coral shadow-[0_0_1rem_0.25rem_rgba(229,119,93,0.5)]" aria-hidden="true"></div>
+                <div class="absolute bottom-[21%] left-[12%] font-display text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-none tracking-[-0.12em] text-paper/90">03</div>
+                <div class="hero-visual__caption">
+                  <span>Atmosphere / terrain<strong>Read the silhouette first.</strong></span>
+                  <span aria-hidden="true">↘</span>
+                </div>
+              </div>
+            </div>
+            <p class="mt-6 text-right font-mono text-[0.6rem] uppercase tracking-[0.1em] text-paper/40">A small archive of visual thinking</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee bg-paper" aria-label="Areas of practice">
+        <div class="marquee__track">
+          <span class="marquee__item">Environment design</span>
+          <span class="marquee__item">Character language</span>
+          <span class="marquee__item">Visual development</span>
+          <span class="marquee__item">Game UI systems</span>
+          <span class="marquee__item">Environment design</span>
+          <span class="marquee__item">Character language</span>
+          <span class="marquee__item">Visual development</span>
+          <span class="marquee__item">Game UI systems</span>
+        </div>
+      </div>
+
+      <section id="work" class="bg-paper py-24 sm:py-32">
+        <div class="shell">
+          <div class="grid gap-8 border-b border-line pb-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20" data-reveal>
+            <p class="eyebrow">01 / Selected work</p>
+            <div>
+              <h2 class="display max-w-3xl text-4xl font-semibold leading-[0.95] sm:text-6xl">A feeling is a system waiting to be built.</h2>
+              <p class="mt-6 max-w-2xl text-base leading-8 text-moss sm:text-lg">
+                A selection of environment, character, and interface explorations. Each one starts with a mood and ends with a language a team can use.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-12 md:gap-y-24">
+            {projects.map((project) => (
+              <article class:list={['project-card', project.layout]} data-reveal>
+                <div class:list={['project-art', project.art]}>
+                  <span class="project-art__number">{project.number} / 06</span>
+                  <span class="project-art__label">Visual study</span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__meta">{project.type}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div class="project-card__footer">
+                    {project.tags.map((tag) => <span class="project-card__tag">{tag}</span>)}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="bg-paper-deep py-24 sm:py-32">
+        <div class="shell">
+          <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20" data-reveal>
+            <p class="eyebrow">02 / Approach</p>
+            <div>
+              <h2 class="display max-w-3xl text-4xl font-semibold leading-[0.95] sm:text-6xl">Clear thinking. Strong images. Useful outcomes.</h2>
+              <p class="mt-6 max-w-2xl text-base leading-8 text-moss sm:text-lg">
+                The goal is not to decorate a game. It is to give the game a visual identity that creates decisions, focus, and a world players want to understand.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-16 grid gap-px border border-line bg-line md:grid-cols-3" data-reveal>
+            {approach.map((item) => (
+              <article class="bg-paper-deep p-7 sm:p-9">
+                <div class="approach-number">{item.number}</div>
+                <h3 class="display mt-10 text-2xl font-semibold tracking-[-0.05em]">{item.title}</h3>
+                <p class="mt-4 text-sm leading-7 text-moss">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="bg-paper py-24 sm:py-32">
+        <div class="shell grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20" data-reveal>
+          <p class="eyebrow">03 / About</p>
+          <div class="grid gap-10 sm:grid-cols-[1.2fr_0.8fr] sm:gap-16">
+            <div>
+              <h2 class="display text-4xl font-semibold leading-[0.95] sm:text-5xl">The best visual work gives everyone a better question.</h2>
+              <p class="mt-7 text-base leading-8 text-moss">
+                I work across the early, uncertain part of a project — when the world is still being named. That means listening closely, making a lot of small tests, and finding the few visual decisions that can carry a whole experience.
+              </p>
+              <p class="mt-5 text-base leading-8 text-moss">
+                From a single mood frame to a production-ready kit, I care about the bridge between intention and execution.
+              </p>
+            </div>
+            <dl class="grid content-start gap-6 border-t border-line pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+              <div>
+                <dt class="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-moss">Focus</dt>
+                <dd class="mt-2 font-display text-xl tracking-[-0.04em]">Worlds · characters · systems</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-moss">Working style</dt>
+                <dd class="mt-2 font-display text-xl tracking-[-0.04em]">Curious · direct · collaborative</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-moss">Availability</dt>
+                <dd class="mt-2 font-display text-xl tracking-[-0.04em] text-coral">Select collaborations</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="relative isolate overflow-hidden bg-ink py-24 text-paper sm:py-32">
+        <div class="contact-orbit" aria-hidden="true"></div>
+        <div class="shell relative" data-reveal>
+          <p class="eyebrow eyebrow--light">04 / Contact</p>
+          <div class="mt-8 max-w-4xl">
+            <h2 class="display text-[clamp(3.5rem,9vw,8rem)] font-semibold leading-[0.87]">Have a world in mind?</h2>
+            <p class="mt-8 max-w-xl text-base leading-8 text-paper/65 sm:text-lg">
+              Tell me what you are building, what it should feel like, and where the visual problem is still open.
+            </p>
+            <a class="group mt-10 inline-flex items-center gap-5 border-b border-lime pb-3 font-display text-2xl tracking-[-0.04em] text-lime transition hover:text-paper sm:text-3xl" href="mailto:hello@artisan.dev">
+              hello@artisan.dev
+              <span class="text-lg transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-ink px-5 pb-8 text-paper sm:px-8">
+      <div class="shell flex flex-col gap-5 border-t border-white/15 pt-6 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
+        <span>© 2026 Dang Hoang Nam</span>
+        <span>Built with intention · Astro + Tailwind</span>
+        <a class="text-lime transition hover:text-paper" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector('#menu-toggle');
+      const mobileMenu = document.querySelector('#mobile-menu');
+
+      if (menuButton && mobileMenu) {
+        menuButton.addEventListener('click', () => {
+          const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+          menuButton.setAttribute('aria-expanded', String(!isOpen));
+          menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+          mobileMenu.hidden = isOpen;
+          mobileMenu.classList.toggle('hidden', isOpen);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Open navigation');
+            mobileMenu.hidden = true;
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      const revealItems = document.querySelectorAll('[data-reveal]');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>
