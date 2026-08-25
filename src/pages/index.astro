@@ -288,27 +288,66 @@ const projects = [
 
       document.querySelectorAll('[data-gallery]').forEach((gallery) => {
         const track = gallery.querySelector('.project__gallery-track');
-        const slides = Array.from(gallery.querySelectorAll('.project__slide'));
+        const originalSlides = Array.from(gallery.querySelectorAll('.project__slide'));
         const previous = gallery.querySelector('[data-gallery-prev]');
         const next = gallery.querySelector('[data-gallery-next]');
 
-        if (!(track instanceof HTMLElement) || slides.length < 2) return;
+        if (!(track instanceof HTMLElement) || originalSlides.length < 2) return;
+
+        const createClones = () => originalSlides.map((slide) => {
+          const clone = slide.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.setAttribute('data-gallery-clone', 'true');
+          return clone;
+        });
+
+        const leadingClones = createClones();
+        const trailingClones = createClones();
+        track.prepend(...leadingClones);
+        track.append(...trailingClones);
 
         let activeIndex = 0;
-        const smoothBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        const goTo = (nextIndex) => {
-          activeIndex = (nextIndex + slides.length) % slides.length;
-          track.scrollTo({ left: slides[activeIndex].offsetLeft, behavior: smoothBehavior });
-        };
-
-        if (previous) previous.addEventListener('click', () => goTo(activeIndex - 1));
-        if (next) next.addEventListener('click', () => goTo(activeIndex + 1));
-
         let isDragging = false;
         let didDrag = false;
         let startX = 0;
         let startScrollLeft = 0;
         let activePointerId = null;
+        const smoothBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+        const getCopyWidth = () => trailingClones[0].offsetLeft - originalSlides[0].offsetLeft;
+
+        const normalizeLoopPosition = () => {
+          const copyWidth = getCopyWidth();
+          if (copyWidth <= 0) return;
+
+          const firstOriginalLeft = originalSlides[0].offsetLeft;
+          const firstTrailingCloneLeft = trailingClones[0].offsetLeft;
+
+          if (track.scrollLeft < firstOriginalLeft) {
+            track.scrollTo({ left: track.scrollLeft + copyWidth, behavior: 'auto' });
+            if (isDragging) startScrollLeft += copyWidth;
+          } else if (track.scrollLeft >= firstTrailingCloneLeft) {
+            track.scrollTo({ left: track.scrollLeft - copyWidth, behavior: 'auto' });
+            if (isDragging) startScrollLeft -= copyWidth;
+          }
+        };
+
+        const goTo = (nextIndex) => {
+          const targetIndex = (nextIndex + originalSlides.length) % originalSlides.length;
+          let targetSlide = originalSlides[targetIndex];
+
+          if (activeIndex === originalSlides.length - 1 && targetIndex === 0) {
+            targetSlide = trailingClones[0];
+          } else if (activeIndex === 0 && targetIndex === originalSlides.length - 1) {
+            targetSlide = leadingClones[originalSlides.length - 1];
+          }
+
+          activeIndex = targetIndex;
+          track.scrollTo({ left: targetSlide.offsetLeft, behavior: smoothBehavior });
+        };
+
+        if (previous) previous.addEventListener('click', () => goTo(activeIndex - 1));
+        if (next) next.addEventListener('click', () => goTo(activeIndex + 1));
 
         const endDrag = (event) => {
           if (!isDragging || (activePointerId !== null && event.pointerId !== activePointerId)) return;
@@ -361,14 +400,19 @@ const projects = [
         track.addEventListener(
           'scroll',
           () => {
+            normalizeLoopPosition();
+
+            const slides = Array.from(track.querySelectorAll('.project__slide'));
             activeIndex = slides.reduce((closest, slide, index) => {
               const currentDistance = Math.abs(slide.offsetLeft - track.scrollLeft);
               const closestDistance = Math.abs(slides[closest].offsetLeft - track.scrollLeft);
               return currentDistance < closestDistance ? index : closest;
-            }, 0);
+            }, 0) % originalSlides.length;
           },
           { passive: true },
         );
+
+        track.scrollTo({ left: originalSlides[0].offsetLeft, behavior: 'auto' });
       });
 
       const revealItems = document.querySelectorAll('[data-reveal]');
