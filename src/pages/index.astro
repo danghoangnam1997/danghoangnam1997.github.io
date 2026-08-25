@@ -14,6 +14,7 @@ const projects = [
     number: '01',
     title: 'Lost Citadel',
     year: '2026',
+    url: 'https://danghoangnam1997.github.io/eminem/',
     fields: ['Environment', 'Visual development', 'Lighting'],
     description: 'A volcanic fortress built around scale, weather, and the stories a player can read from a silhouette.',
     visual: 'project__visual--citadel',
@@ -226,7 +227,7 @@ const projects = [
 
             <div class="project__footer">
               <span>Selected work / {project.number}</span>
-              <a href="#contact">View project ↗</a>
+              <a href={project.url ?? '#contact'}>View project ↗</a>
               <span>{project.number} / {projects.length}</span>
             </div>
           </article>
